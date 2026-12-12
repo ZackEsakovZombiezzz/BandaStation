@@ -1,9 +1,27 @@
+/datum/greyscale_config/tajaran_veil
+	name = "Tajaran veil"
+	icon_file = 'modular_bandastation/species/icons/obj/tajaran_eyewear.dmi'
+	json_config = 'code/datums/greyscale/json_configs/bandastation/tajaran_veil.json'
+
+/datum/greyscale_config/tajaran_veil/worn
+	name = "Tajaran veil (worn)"
+	icon_file = 'modular_bandastation/species/icons/mob/tajaran_eyewear.dmi'
+
+/datum/greyscale_config/tajaran_visor
+	name = "Tajaran visor"
+	icon_file = 'modular_bandastation/species/icons/obj/tajaran_eyewear.dmi'
+	json_config = 'code/datums/greyscale/json_configs/bandastation/tajaran_visor.json'
+
+/datum/greyscale_config/tajaran_visor/worn
+	name = "Tajaran visor (worn)"
+	icon_file = 'modular_bandastation/species/icons/mob/tajaran_eyewear.dmi'
+
 /obj/item/clothing/glasses/tajaran
 	abstract_type = /obj/item/clothing/glasses/tajaran
-	icon = 'modular_bandastation/species/icons/obj/tajaran_eyewear.dmi'
-	worn_icon = 'modular_bandastation/species/icons/mob/tajaran_eyewear.dmi'
+	icon = 'icons/map_icons/clothing/_clothing.dmi'
 	inhand_icon_state = "glasses"
 	gender = NEUTER
+	flags_1 = IS_PLAYER_COLORABLE_1
 	var/obj/item/clothing/glasses/regular/prescription_glasses
 
 /obj/item/clothing/glasses/tajaran/Initialize(mapload)
@@ -64,37 +82,58 @@
 /obj/item/clothing/glasses/tajaran/veil
 	name = "Tajaran veil"
 	desc = "Традиционная адомайская вуаль из полупрозрачной ткани."
-	icon_state = "tajblind"
+	greyscale_config = /datum/greyscale_config/tajaran_veil
+	greyscale_config_worn = /datum/greyscale_config/tajaran_veil/worn
+	icon_state = "/obj/item/clothing/glasses/tajaran/veil"
+	post_init_icon_state = "tajblind"
+	greyscale_colors = "#D3C2FF"
 
 /obj/item/clothing/glasses/tajaran/visor
 	name = "Tajaran visor"
 	desc = "Адомайский визор с линзами для коррекции цветовосприятия."
-	icon_state = "tajvisor_a"
+	greyscale_config = /datum/greyscale_config/tajaran_visor
+	greyscale_config_worn = /datum/greyscale_config/tajaran_visor/worn
+	icon_state = "/obj/item/clothing/glasses/tajaran/visor"
+	post_init_icon_state = "tajvisor_a"
+	greyscale_colors = "#6BD3EA"
+
+/obj/item/clothing/glasses/tajaran/visor/Initialize(mapload)
+	. = ..()
+	AddElement(/datum/element/tajaran_visor_shape)
 
 /obj/item/clothing/glasses/tajaran/visor/b
-	icon_state = "tajvisor_b"
+	icon_state = "/obj/item/clothing/glasses/tajaran/visor/b"
+	post_init_icon_state = "tajvisor_b"
 
 /obj/item/clothing/glasses/tajaran/visor/c
-	icon_state = "tajvisor_c"
+	icon_state = "/obj/item/clothing/glasses/tajaran/visor/c"
+	post_init_icon_state = "tajvisor_c"
 
 /obj/item/clothing/glasses/tajaran/visor/d
-	icon_state = "tajvisor_d"
+	icon_state = "/obj/item/clothing/glasses/tajaran/visor/d"
+	post_init_icon_state = "tajvisor_d"
 
 /obj/item/clothing/glasses/tajaran/visor/e
-	icon_state = "tajvisor_e"
+	icon_state = "/obj/item/clothing/glasses/tajaran/visor/e"
+	post_init_icon_state = "tajvisor_e"
 
 /obj/item/clothing/glasses/tajaran/visor/f
-	icon_state = "tajvisor_f"
+	icon_state = "/obj/item/clothing/glasses/tajaran/visor/f"
+	post_init_icon_state = "tajvisor_f"
 
 /obj/item/clothing/glasses/tajaran/visor/g
-	icon_state = "tajvisor_g"
+	icon_state = "/obj/item/clothing/glasses/tajaran/visor/g"
+	post_init_icon_state = "tajvisor_g"
 
 /obj/item/clothing/glasses/hud/health/tajaran_veil
 	name = "Tajaran medical veil"
 	desc = "Показывает состояние здоровья людей и других гуманоидов."
-	icon = 'modular_bandastation/species/icons/obj/tajaran_eyewear.dmi'
-	worn_icon = 'modular_bandastation/species/icons/mob/tajaran_eyewear.dmi'
-	icon_state = "tajblind_med"
+	icon = 'icons/map_icons/clothing/_clothing.dmi'
+	greyscale_config = /datum/greyscale_config/tajaran_veil
+	greyscale_config_worn = /datum/greyscale_config/tajaran_veil/worn
+	icon_state = "/obj/item/clothing/glasses/hud/health/tajaran_veil"
+	post_init_icon_state = "tajblind"
+	greyscale_colors = "#71CDB5"
 	inhand_icon_state = "glasses"
 	gender = NEUTER
 
@@ -105,22 +144,29 @@
 /obj/item/clothing/glasses/hud/health/tajaran_visor
 	name = "Tajaran medical visor"
 	desc = "Показывает состояние здоровья людей и других гуманоидов."
-	icon = 'modular_bandastation/species/icons/obj/tajaran_eyewear.dmi'
-	worn_icon = 'modular_bandastation/species/icons/mob/tajaran_eyewear.dmi'
-	icon_state = "tajvisor_med"
+	icon = 'icons/map_icons/clothing/_clothing.dmi'
+	greyscale_config = /datum/greyscale_config/tajaran_visor
+	greyscale_config_worn = /datum/greyscale_config/tajaran_visor/worn
+	icon_state = "/obj/item/clothing/glasses/hud/health/tajaran_visor"
+	post_init_icon_state = "tajvisor_a"
+	greyscale_colors = "#71CDB5"
 	inhand_icon_state = "glasses"
 	gender = NEUTER
 
 /obj/item/clothing/glasses/hud/health/tajaran_visor/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/tajaran_color_correction)
+	AddElement(/datum/element/tajaran_visor_shape)
 
 /obj/item/clothing/glasses/hud/security/tajaran_veil
 	name = "Tajaran security veil"
 	desc = "Показывает статус идентификации и записи службы безопасности."
-	icon = 'modular_bandastation/species/icons/obj/tajaran_eyewear.dmi'
-	worn_icon = 'modular_bandastation/species/icons/mob/tajaran_eyewear.dmi'
-	icon_state = "tajblind_sec"
+	icon = 'icons/map_icons/clothing/_clothing.dmi'
+	greyscale_config = /datum/greyscale_config/tajaran_veil
+	greyscale_config_worn = /datum/greyscale_config/tajaran_veil/worn
+	icon_state = "/obj/item/clothing/glasses/hud/security/tajaran_veil"
+	post_init_icon_state = "tajblind"
+	greyscale_colors = "#ED816C"
 	inhand_icon_state = "glasses"
 	gender = NEUTER
 
@@ -131,22 +177,29 @@
 /obj/item/clothing/glasses/hud/security/tajaran_visor
 	name = "Tajaran security visor"
 	desc = "Показывает статус идентификации и записи службы безопасности."
-	icon = 'modular_bandastation/species/icons/obj/tajaran_eyewear.dmi'
-	worn_icon = 'modular_bandastation/species/icons/mob/tajaran_eyewear.dmi'
-	icon_state = "tajvisor_sec"
+	icon = 'icons/map_icons/clothing/_clothing.dmi'
+	greyscale_config = /datum/greyscale_config/tajaran_visor
+	greyscale_config_worn = /datum/greyscale_config/tajaran_visor/worn
+	icon_state = "/obj/item/clothing/glasses/hud/security/tajaran_visor"
+	post_init_icon_state = "tajvisor_a"
+	greyscale_colors = "#ED816C"
 	inhand_icon_state = "glasses"
 	gender = NEUTER
 
 /obj/item/clothing/glasses/hud/security/tajaran_visor/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/tajaran_color_correction)
+	AddElement(/datum/element/tajaran_visor_shape)
 
 /obj/item/clothing/glasses/science/tajaran_veil
 	name = "Tajaran science veil"
 	desc = "Анализирует реагенты и объекты, представляющие исследовательский интерес."
-	icon = 'modular_bandastation/species/icons/obj/tajaran_eyewear.dmi'
-	worn_icon = 'modular_bandastation/species/icons/mob/tajaran_eyewear.dmi'
-	icon_state = "tajblind_sci"
+	icon = 'icons/map_icons/clothing/_clothing.dmi'
+	greyscale_config = /datum/greyscale_config/tajaran_veil
+	greyscale_config_worn = /datum/greyscale_config/tajaran_veil/worn
+	icon_state = "/obj/item/clothing/glasses/science/tajaran_veil"
+	post_init_icon_state = "tajblind"
+	greyscale_colors = "#CA94DF"
 	inhand_icon_state = "glasses"
 	gender = NEUTER
 
@@ -157,22 +210,29 @@
 /obj/item/clothing/glasses/science/tajaran_visor
 	name = "Tajaran science visor"
 	desc = "Анализирует реагенты и объекты, представляющие исследовательский интерес."
-	icon = 'modular_bandastation/species/icons/obj/tajaran_eyewear.dmi'
-	worn_icon = 'modular_bandastation/species/icons/mob/tajaran_eyewear.dmi'
-	icon_state = "tajvisor_sci"
+	icon = 'icons/map_icons/clothing/_clothing.dmi'
+	greyscale_config = /datum/greyscale_config/tajaran_visor
+	greyscale_config_worn = /datum/greyscale_config/tajaran_visor/worn
+	icon_state = "/obj/item/clothing/glasses/science/tajaran_visor"
+	post_init_icon_state = "tajvisor_a"
+	greyscale_colors = "#CA94DF"
 	inhand_icon_state = "glasses"
 	gender = NEUTER
 
 /obj/item/clothing/glasses/science/tajaran_visor/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/tajaran_color_correction)
+	AddElement(/datum/element/tajaran_visor_shape)
 
 /obj/item/clothing/glasses/meson/tajaran_veil
 	name = "Tajaran engineering veil"
 	desc = "Показывает структуру стен и рельефа. Защищён от сварочных вспышек."
-	icon = 'modular_bandastation/species/icons/obj/tajaran_eyewear.dmi'
-	worn_icon = 'modular_bandastation/species/icons/mob/tajaran_eyewear.dmi'
-	icon_state = "tajblind_engi"
+	icon = 'icons/map_icons/clothing/_clothing.dmi'
+	greyscale_config = /datum/greyscale_config/tajaran_veil
+	greyscale_config_worn = /datum/greyscale_config/tajaran_veil/worn
+	icon_state = "/obj/item/clothing/glasses/meson/tajaran_veil"
+	post_init_icon_state = "tajblind"
+	greyscale_colors = "#A8CC76"
 	inhand_icon_state = "glasses"
 	gender = NEUTER
 	flash_protect = FLASH_PROTECTION_WELDER_SENSITIVE
@@ -184,9 +244,12 @@
 /obj/item/clothing/glasses/meson/tajaran_visor
 	name = "Tajaran engineering visor"
 	desc = "Показывает структуру стен и рельефа. Защищён от сварочных вспышек."
-	icon = 'modular_bandastation/species/icons/obj/tajaran_eyewear.dmi'
-	worn_icon = 'modular_bandastation/species/icons/mob/tajaran_eyewear.dmi'
-	icon_state = "tajvisor_mes"
+	icon = 'icons/map_icons/clothing/_clothing.dmi'
+	greyscale_config = /datum/greyscale_config/tajaran_visor
+	greyscale_config_worn = /datum/greyscale_config/tajaran_visor/worn
+	icon_state = "/obj/item/clothing/glasses/meson/tajaran_visor"
+	post_init_icon_state = "tajvisor_a"
+	greyscale_colors = "#A8CC76"
 	inhand_icon_state = "glasses"
 	gender = NEUTER
 	flash_protect = FLASH_PROTECTION_WELDER_SENSITIVE
@@ -194,26 +257,34 @@
 /obj/item/clothing/glasses/meson/tajaran_visor/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/tajaran_color_correction)
+	AddElement(/datum/element/tajaran_visor_shape)
 
 /obj/item/clothing/glasses/material/tajaran_visor
 	name = "Tajaran material scanner visor"
 	desc = "Помогает замечать руду и предметы сквозь породу."
-	icon = 'modular_bandastation/species/icons/obj/tajaran_eyewear.dmi'
-	worn_icon = 'modular_bandastation/species/icons/mob/tajaran_eyewear.dmi'
-	icon_state = "tajvisor_mat"
+	icon = 'icons/map_icons/clothing/_clothing.dmi'
+	greyscale_config = /datum/greyscale_config/tajaran_visor
+	greyscale_config_worn = /datum/greyscale_config/tajaran_visor/worn
+	icon_state = "/obj/item/clothing/glasses/material/tajaran_visor"
+	post_init_icon_state = "tajvisor_a"
+	greyscale_colors = "#9BC3ED"
 	inhand_icon_state = "glasses"
 	gender = NEUTER
 
 /obj/item/clothing/glasses/material/tajaran_visor/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/tajaran_color_correction)
+	AddElement(/datum/element/tajaran_visor_shape)
 
 /obj/item/clothing/glasses/hud/diagnostic/tajaran_visor
 	name = "Tajaran diagnostic visor"
 	desc = "Показывает состояние ИИ, киборгов и другой техники. Защищён от сварочных вспышек."
-	icon = 'modular_bandastation/species/icons/obj/tajaran_eyewear.dmi'
-	worn_icon = 'modular_bandastation/species/icons/mob/tajaran_eyewear.dmi'
-	icon_state = "tajvisor_diag"
+	icon = 'icons/map_icons/clothing/_clothing.dmi'
+	greyscale_config = /datum/greyscale_config/tajaran_visor
+	greyscale_config_worn = /datum/greyscale_config/tajaran_visor/worn
+	icon_state = "/obj/item/clothing/glasses/hud/diagnostic/tajaran_visor"
+	post_init_icon_state = "tajvisor_a"
+	greyscale_colors = "#FFAD65"
 	inhand_icon_state = "glasses"
 	gender = NEUTER
 	flash_protect = FLASH_PROTECTION_WELDER_SENSITIVE
@@ -221,3 +292,4 @@
 /obj/item/clothing/glasses/hud/diagnostic/tajaran_visor/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/tajaran_color_correction)
+	AddElement(/datum/element/tajaran_visor_shape)

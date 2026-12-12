@@ -2,33 +2,113 @@
 	name = "Таяранская вуаль"
 	item_path = /obj/item/clothing/glasses/tajaran/veil
 
-/datum/loadout_item/glasses/tajaran_visor_a
-	name = "Таяранский визор (A)"
+/datum/loadout_item/glasses/tajaran_visor
+	name = "Таяранский визор"
 	item_path = /obj/item/clothing/glasses/tajaran/visor
+	reskin_datum = /datum/atom_skin/tajaran_visor
 
-/datum/loadout_item/glasses/tajaran_visor_b
-	name = "Таяранский визор (B)"
-	item_path = /obj/item/clothing/glasses/tajaran/visor/b
+/datum/loadout_item/glasses/tajaran_visor/set_item_color(datum/preference_middleware/loadout/manager, mob/user)
+	var/datum/preferences/preferences = manager.preferences
+	var/list/loadout = preferences.read_preference(/datum/preference/loadout)
+	if (!loadout?[item_path] || manager.menu || user.client?.prefs != preferences)
+		return FALSE
 
-/datum/loadout_item/glasses/tajaran_visor_c
-	name = "Таяранский визор (C)"
-	item_path = /obj/item/clothing/glasses/tajaran/visor/c
+	var/slot = preferences.default_slot
+	var/previous_color = loadout[item_path][INFO_GREYSCALE]
+	var/lens_color = tgui_color_picker(user, "Выберите цвет линз визора.", name, previous_color || item_path::greyscale_colors)
+	if (!istext(lens_color) || !findtext(lens_color, GLOB.is_color))
+		return FALSE
+	if (QDELETED(user) || QDELETED(manager) || QDELETED(preferences))
+		return FALSE
+	if (manager.preferences != preferences || user.client?.prefs != preferences || preferences.default_slot != slot)
+		return FALSE
 
-/datum/loadout_item/glasses/tajaran_visor_d
-	name = "Таяранский визор (D)"
-	item_path = /obj/item/clothing/glasses/tajaran/visor/d
+	loadout = preferences.read_preference(/datum/preference/loadout)
+	if (!loadout?[item_path] || loadout[item_path][INFO_GREYSCALE] != previous_color)
+		return FALSE
+	var/list/updated_loadout = loadout.Copy()
+	var/list/details = loadout[item_path]
+	updated_loadout[item_path] = details.Copy()
+	updated_loadout[item_path][INFO_GREYSCALE] = lens_color
+	return preferences.update_preference(GLOB.preference_entries[/datum/preference/loadout], updated_loadout)
 
-/datum/loadout_item/glasses/tajaran_visor_e
-	name = "Таяранский визор (E)"
-	item_path = /obj/item/clothing/glasses/tajaran/visor/e
+/datum/atom_skin/tajaran_visor
+	abstract_type = /datum/atom_skin/tajaran_visor
+	greyscale_item_path = /obj/item/clothing/glasses/tajaran/visor
 
-/datum/loadout_item/glasses/tajaran_visor_f
-	name = "Таяранский визор (F)"
-	item_path = /obj/item/clothing/glasses/tajaran/visor/f
+/datum/atom_skin/tajaran_visor/apply(atom/apply_to, mob/user)
+	. = ..()
+	if (isliving(apply_to.loc))
+		var/mob/living/wearer = apply_to.loc
+		wearer.update_worn_glasses()
 
-/datum/loadout_item/glasses/tajaran_visor_g
-	name = "Таяранский визор (G)"
-	item_path = /obj/item/clothing/glasses/tajaran/visor/g
+/datum/atom_skin/tajaran_visor/a
+	preview_name = "Форма A"
+	new_icon_state = "tajvisor_a"
+
+/datum/atom_skin/tajaran_visor/b
+	preview_name = "Форма B"
+	new_icon_state = "tajvisor_b"
+
+/datum/atom_skin/tajaran_visor/c
+	preview_name = "Форма C"
+	new_icon_state = "tajvisor_c"
+
+/datum/atom_skin/tajaran_visor/d
+	preview_name = "Форма D"
+	new_icon_state = "tajvisor_d"
+
+/datum/atom_skin/tajaran_visor/e
+	preview_name = "Форма E"
+	new_icon_state = "tajvisor_e"
+
+/datum/atom_skin/tajaran_visor/f
+	preview_name = "Форма F"
+	new_icon_state = "tajvisor_f"
+
+/datum/atom_skin/tajaran_visor/g
+	preview_name = "Форма G"
+	new_icon_state = "tajvisor_g"
+
+/datum/preference/loadout/deserialize(input, datum/preferences/preferences)
+	var/list/loadout = sanitize_loadout_list(migrate_tajaran_visor_loadout(input), preferences)
+	for (var/item_path in list(/obj/item/clothing/glasses/tajaran/veil, /obj/item/clothing/glasses/tajaran/visor))
+		var/list/details = loadout?[item_path]
+		var/colors = details?[INFO_GREYSCALE]
+		if (istext(colors) && length(colors) > 7)
+			details[INFO_GREYSCALE] = copytext(colors, 1, 8)
+	return loadout
+
+/proc/migrate_tajaran_visor_loadout(list/loadout)
+	if (!islist(loadout))
+		return loadout
+
+	var/static/list/old_forms = list(
+		/obj/item/clothing/glasses/tajaran/visor/b = /datum/atom_skin/tajaran_visor/b,
+		/obj/item/clothing/glasses/tajaran/visor/c = /datum/atom_skin/tajaran_visor/c,
+		/obj/item/clothing/glasses/tajaran/visor/d = /datum/atom_skin/tajaran_visor/d,
+		/obj/item/clothing/glasses/tajaran/visor/e = /datum/atom_skin/tajaran_visor/e,
+		/obj/item/clothing/glasses/tajaran/visor/f = /datum/atom_skin/tajaran_visor/f,
+		/obj/item/clothing/glasses/tajaran/visor/g = /datum/atom_skin/tajaran_visor/g,
+	)
+	var/base_visor = /obj/item/clothing/glasses/tajaran/visor
+	var/has_base_visor = (base_visor in loadout) || ("[base_visor]" in loadout)
+	var/list/migrated
+	for (var/saved_path in loadout)
+		var/item_path = istext(saved_path) ? text2path(saved_path) : saved_path
+		var/datum/atom_skin/skin = old_forms[item_path]
+		if (!skin)
+			continue
+
+		migrated ||= loadout.Copy()
+		migrated -= saved_path
+		if (!has_base_visor)
+			var/list/item_details = LAZYLISTDUPLICATE(loadout[saved_path]) || list()
+			item_details[INFO_RESKIN] = skin::preview_name
+			migrated[base_visor] = item_details
+			has_base_visor = TRUE
+
+	return migrated || loadout
 
 /datum/quirk/item_quirk/nearsighted/give_item_to_holder(obj/item/quirk_item, list/valid_slots, flavour_text, default_location = "у ваших ног", notify_player = FALSE)
 	var/mob/living/carbon/human/wearer = quirk_holder
