@@ -52,12 +52,14 @@
 	allocate(/obj/item/screwdriver)
 	allocate(/obj/item/wirecutters)
 	for (var/datum/crafting_recipe/tajaran_eyewear/recipe_type as anything in subtypesof(/datum/crafting_recipe/tajaran_eyewear))
-		var/datum/crafting_recipe/tajaran_eyewear/recipe = allocate(recipe_type)
+		var/datum/crafting_recipe/tajaran_eyewear/recipe = GLOB.crafting_recipes_by_typepath[recipe_type]
+		if (!recipe)
+			return TEST_FAIL("[recipe_type] is not registered for personal crafting")
 		var/obj/item/clothing/glasses/tajaran/frame
 		var/obj/item/clothing/glasses/scanner
 		for (var/ingredient in recipe.reqs)
-			if ((ingredient in recipe.blacklist) || length(subtypesof(ingredient) - recipe.blacklist))
-				return TEST_FAIL("[recipe_type] must accept only the exact [ingredient] type")
+			if ((ingredient in recipe.blacklist) || length(subtypesof(ingredient) - recipe.blacklist - /obj/item/clothing/glasses/welding/up))
+				return TEST_FAIL("[recipe_type] accepts unexpected variants of [ingredient] or rejects the base item")
 			if (ispath(ingredient, /obj/item/clothing/glasses/tajaran))
 				frame = allocate(ingredient)
 			else if (ingredient != /obj/item/clothing/glasses/welding)
@@ -77,6 +79,15 @@
 			protection = allocate(/obj/item/clothing/glasses/welding)
 		var/expected_flash_protect = protection.flash_protect
 		var/expected_tint = protection.tint
+		var/list/menu = crafting.ui_data(wearer)
+		if (!menu["craftability"][REF(recipe)])
+			return TEST_FAIL("Make is disabled for [recipe_type] with the base ingredients")
+		if (needs_welding)
+			qdel(protection)
+			allocate(/obj/item/clothing/glasses/welding/up)
+			menu = crafting.ui_data(wearer)
+			if (!menu["craftability"][REF(recipe)])
+				return TEST_FAIL("Make is disabled for [recipe_type] with raised welding goggles")
 		wearer.put_in_active_hand(glasses)
 		glasses.melee_attack_chain(wearer, frame, list())
 		if (glasses.loc != frame)

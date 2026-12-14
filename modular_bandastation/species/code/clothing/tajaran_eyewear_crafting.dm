@@ -9,6 +9,7 @@
 	. = ..()
 	for (var/ingredient in reqs)
 		LAZYADD(blacklist, subtypesof(ingredient))
+	LAZYREMOVE(blacklist, /obj/item/clothing/glasses/welding/up)
 
 /datum/crafting_recipe/tajaran_eyewear/med_veil
 	result = /obj/item/clothing/glasses/hud/health/tajaran_veil
