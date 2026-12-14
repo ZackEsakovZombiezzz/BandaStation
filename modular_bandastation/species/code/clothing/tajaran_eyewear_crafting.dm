@@ -36,23 +36,27 @@
 
 /datum/crafting_recipe/tajaran_eyewear/mes_veil
 	result = /obj/item/clothing/glasses/meson/tajaran_veil
-	reqs = list(/obj/item/clothing/glasses/tajaran/veil = 1, /obj/item/clothing/glasses/meson = 1)
+	reqs = list(/obj/item/clothing/glasses/tajaran/veil = 1, /obj/item/clothing/glasses/meson = 1, /obj/item/clothing/glasses/welding = 1)
 
 /datum/crafting_recipe/tajaran_eyewear/mes_visor
 	result = /obj/item/clothing/glasses/meson/tajaran_visor
-	reqs = list(/obj/item/clothing/glasses/tajaran/visor = 1, /obj/item/clothing/glasses/meson = 1)
+	reqs = list(/obj/item/clothing/glasses/tajaran/visor = 1, /obj/item/clothing/glasses/meson = 1, /obj/item/clothing/glasses/welding = 1)
+
+/datum/crafting_recipe/tajaran_eyewear/mat_veil
+	result = /obj/item/clothing/glasses/material/tajaran_veil
+	reqs = list(/obj/item/clothing/glasses/tajaran/veil = 1, /obj/item/clothing/glasses/material/mining = 1, /obj/item/clothing/glasses/welding = 1)
 
 /datum/crafting_recipe/tajaran_eyewear/mat_visor
 	result = /obj/item/clothing/glasses/material/tajaran_visor
-	reqs = list(/obj/item/clothing/glasses/tajaran/visor = 1, /obj/item/clothing/glasses/material/mining = 1)
+	reqs = list(/obj/item/clothing/glasses/tajaran/visor = 1, /obj/item/clothing/glasses/material/mining = 1, /obj/item/clothing/glasses/welding = 1)
 
 /datum/crafting_recipe/tajaran_eyewear/diag_veil
 	result = /obj/item/clothing/glasses/hud/diagnostic/tajaran_veil
-	reqs = list(/obj/item/clothing/glasses/tajaran/veil = 1, /obj/item/clothing/glasses/hud/diagnostic = 1)
+	reqs = list(/obj/item/clothing/glasses/tajaran/veil = 1, /obj/item/clothing/glasses/hud/diagnostic = 1, /obj/item/clothing/glasses/welding = 1)
 
 /datum/crafting_recipe/tajaran_eyewear/diag_visor
 	result = /obj/item/clothing/glasses/hud/diagnostic/tajaran_visor
-	reqs = list(/obj/item/clothing/glasses/tajaran/visor = 1, /obj/item/clothing/glasses/hud/diagnostic = 1)
+	reqs = list(/obj/item/clothing/glasses/tajaran/visor = 1, /obj/item/clothing/glasses/hud/diagnostic = 1, /obj/item/clothing/glasses/welding = 1)
 
 /datum/element/tajaran_visor_shape/Attach(obj/item/clothing/glasses/target)
 	if (!istype(target))

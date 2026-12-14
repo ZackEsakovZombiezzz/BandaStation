@@ -17,6 +17,7 @@
 	icon_file = 'modular_bandastation/species/icons/mob/tajaran_eyewear.dmi'
 
 /obj/item/clothing/glasses/tajaran
+	corrects_monochromacy = TRUE
 	abstract_type = /obj/item/clothing/glasses/tajaran
 	icon = 'icons/map_icons/clothing/_clothing.dmi'
 	inhand_icon_state = "glasses"
@@ -94,6 +95,7 @@
 	AddElement(/datum/element/tajaran_visor_shape)
 
 /obj/item/clothing/glasses/hud/health/tajaran_veil
+	corrects_monochromacy = TRUE
 	name = "Tajaran medical veil"
 	desc = "Показывает состояние здоровья людей и других гуманоидов."
 	icon = 'icons/map_icons/clothing/_clothing.dmi'
@@ -106,6 +108,7 @@
 	gender = NEUTER
 
 /obj/item/clothing/glasses/hud/health/tajaran_visor
+	corrects_monochromacy = TRUE
 	name = "Tajaran medical visor"
 	desc = "Показывает состояние здоровья людей и других гуманоидов."
 	icon = 'icons/map_icons/clothing/_clothing.dmi'
@@ -122,6 +125,7 @@
 	AddElement(/datum/element/tajaran_visor_shape)
 
 /obj/item/clothing/glasses/hud/security/tajaran_veil
+	corrects_monochromacy = TRUE
 	name = "Tajaran security veil"
 	desc = "Показывает статус идентификации и записи службы безопасности."
 	icon = 'icons/map_icons/clothing/_clothing.dmi'
@@ -134,6 +138,7 @@
 	gender = NEUTER
 
 /obj/item/clothing/glasses/hud/security/tajaran_visor
+	corrects_monochromacy = TRUE
 	name = "Tajaran security visor"
 	desc = "Показывает статус идентификации и записи службы безопасности."
 	icon = 'icons/map_icons/clothing/_clothing.dmi'
@@ -150,6 +155,7 @@
 	AddElement(/datum/element/tajaran_visor_shape)
 
 /obj/item/clothing/glasses/science/tajaran_veil
+	corrects_monochromacy = TRUE
 	name = "Tajaran science veil"
 	desc = "Анализирует реагенты и объекты, представляющие исследовательский интерес."
 	icon = 'icons/map_icons/clothing/_clothing.dmi'
@@ -162,6 +168,7 @@
 	gender = NEUTER
 
 /obj/item/clothing/glasses/science/tajaran_visor
+	corrects_monochromacy = TRUE
 	name = "Tajaran science visor"
 	desc = "Анализирует реагенты и объекты, представляющие исследовательский интерес."
 	icon = 'icons/map_icons/clothing/_clothing.dmi'
@@ -178,6 +185,7 @@
 	AddElement(/datum/element/tajaran_visor_shape)
 
 /obj/item/clothing/glasses/meson/tajaran_veil
+	corrects_monochromacy = TRUE
 	name = "Tajaran engineering veil"
 	desc = "Показывает структуру стен и рельефа."
 	icon = 'icons/map_icons/clothing/_clothing.dmi'
@@ -188,8 +196,13 @@
 	greyscale_colors = "#59C135"
 	inhand_icon_state = "glasses"
 	gender = NEUTER
+	flash_protect = FLASH_PROTECTION_WELDER
+	tint = /obj/item/clothing/glasses/welding::tint
+	visor_vars_to_toggle = VISOR_FLASHPROTECT | VISOR_TINT
+	actions_types = list(/datum/action/item_action/adjust)
 
 /obj/item/clothing/glasses/meson/tajaran_visor
+	corrects_monochromacy = TRUE
 	name = "Tajaran engineering visor"
 	desc = "Показывает структуру стен и рельефа."
 	icon = 'icons/map_icons/clothing/_clothing.dmi'
@@ -200,12 +213,34 @@
 	greyscale_colors = "#59C135"
 	inhand_icon_state = "glasses"
 	gender = NEUTER
+	flash_protect = FLASH_PROTECTION_WELDER
+	tint = /obj/item/clothing/glasses/welding::tint
+	visor_vars_to_toggle = VISOR_FLASHPROTECT | VISOR_TINT
+	actions_types = list(/datum/action/item_action/adjust)
 
 /obj/item/clothing/glasses/meson/tajaran_visor/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/tajaran_visor_shape)
 
+/obj/item/clothing/glasses/material/tajaran_veil
+	corrects_monochromacy = TRUE
+	name = "Tajaran material scanner veil"
+	desc = "Помогает замечать руду и предметы сквозь породу."
+	icon = 'icons/map_icons/clothing/_clothing.dmi'
+	greyscale_config = /datum/greyscale_config/tajaran_veil
+	greyscale_config_worn = /datum/greyscale_config/tajaran_veil/worn
+	icon_state = "/obj/item/clothing/glasses/material/tajaran_veil"
+	post_init_icon_state = "tajblind"
+	greyscale_colors = "#5DEEE5"
+	inhand_icon_state = "glasses"
+	gender = NEUTER
+	flash_protect = FLASH_PROTECTION_WELDER
+	tint = /obj/item/clothing/glasses/welding::tint
+	visor_vars_to_toggle = VISOR_FLASHPROTECT | VISOR_TINT
+	actions_types = list(/datum/action/item_action/adjust)
+
 /obj/item/clothing/glasses/material/tajaran_visor
+	corrects_monochromacy = TRUE
 	name = "Tajaran material scanner visor"
 	desc = "Помогает замечать руду и предметы сквозь породу."
 	icon = 'icons/map_icons/clothing/_clothing.dmi'
@@ -216,12 +251,17 @@
 	greyscale_colors = "#5DEEE5"
 	inhand_icon_state = "glasses"
 	gender = NEUTER
+	flash_protect = FLASH_PROTECTION_WELDER
+	tint = /obj/item/clothing/glasses/welding::tint
+	visor_vars_to_toggle = VISOR_FLASHPROTECT | VISOR_TINT
+	actions_types = list(/datum/action/item_action/adjust)
 
 /obj/item/clothing/glasses/material/tajaran_visor/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/tajaran_visor_shape)
 
 /obj/item/clothing/glasses/hud/diagnostic/tajaran_veil
+	corrects_monochromacy = TRUE
 	name = "Tajaran diagnostic veil"
 	desc = "Показывает состояние ИИ, киборгов и другой техники."
 	icon = 'icons/map_icons/clothing/_clothing.dmi'
@@ -232,8 +272,13 @@
 	greyscale_colors = "#DE8328"
 	inhand_icon_state = "glasses"
 	gender = NEUTER
+	flash_protect = FLASH_PROTECTION_WELDER
+	tint = /obj/item/clothing/glasses/welding::tint
+	visor_vars_to_toggle = VISOR_FLASHPROTECT | VISOR_TINT
+	actions_types = list(/datum/action/item_action/toggle_wearable_hud, /datum/action/item_action/adjust)
 
 /obj/item/clothing/glasses/hud/diagnostic/tajaran_visor
+	corrects_monochromacy = TRUE
 	name = "Tajaran diagnostic visor"
 	desc = "Показывает состояние ИИ, киборгов и другой техники."
 	icon = 'icons/map_icons/clothing/_clothing.dmi'
@@ -244,6 +289,10 @@
 	greyscale_colors = "#DE8328"
 	inhand_icon_state = "glasses"
 	gender = NEUTER
+	flash_protect = FLASH_PROTECTION_WELDER
+	tint = /obj/item/clothing/glasses/welding::tint
+	visor_vars_to_toggle = VISOR_FLASHPROTECT | VISOR_TINT
+	actions_types = list(/datum/action/item_action/toggle_wearable_hud, /datum/action/item_action/adjust)
 
 /obj/item/clothing/glasses/hud/diagnostic/tajaran_visor/Initialize(mapload)
 	. = ..()
